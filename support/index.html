@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Minimaru — Support</title>
-  <meta name="description" content="Need help with a Minimaru order? Quick answers, size swaps within 14 days of delivery, and how to reach us.">
+  <meta name="description" content="Need help with a Minimaru order? Quick answers, a size guide, size swaps within 14 days of delivery, and how to reach us.">
   <meta property="og:title" content="Minimaru — Support">
   <meta property="og:description" content="Order help, size swaps within 14 days of delivery, and returns.">
   <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
   <!-- Wordmark font: loaded without holding up the first paint. -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&amp;text=Minimaru%20ClothingCLOTHINGStickerSlaps&amp;display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&amp;text=Minimaru%20ClothingCLOTHINGStickerSlaps&amp;display=swap"></noscript>
-  <link rel="stylesheet" href="../styles.css?v=20261210m">
+  <link rel="stylesheet" href="../styles.css?v=20261212l">
 </head>
 <body>
 
@@ -42,6 +42,7 @@
             <a href="../#c=japan">Japan</a>
             <a href="../#c=pineabur">Pineabur</a>
             <a href="../#slaps">Sticker Slaps</a>
+            <a class="nav-menu-extra" href="#size-guide">Size guide</a>
           </div>
         </details>
         <a class="nav-icon" href="../#search" aria-label="Search the shop"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
@@ -59,8 +60,56 @@
         <!-- The support email. It is on this page four times: two buttons, the line under them, and MAIL in the script at the bottom. -->
         <a class="btn btn-primary" href="mailto:minimaruclothing@gmail.com?subject=Order%20help&amp;body=Order%20number%3A%20%0A%0AWhat%27s%20going%20on%3A%20%0A">Email us</a>
         <a class="btn" href="https://www.etsy.com/shop/minimalanimeclothes" target="_blank" rel="noopener">Message us on Etsy</a>
+        <a class="btn" href="#size-guide">Size guide</a>
       </div>
       <p class="support-email muted">minimaruclothing@gmail.com</p>
+    </section>
+
+    <!-- Size guide. Numbers come from "Size Guide/size-chart.txt" in the Minimaru folder. The unit switch is in the script at the bottom. -->
+    <section class="wrap section support-narrow" id="size-guide" aria-labelledby="size-title">
+      <h2 id="size-title">Size guide</h2>
+      <p class="size-lede">Our pieces fit true to size with a relaxed cut, so order your usual size. Between sizes, or want it baggier? Go one size up.</p>
+      <div class="size-bar">
+        <p class="muted size-unit-note">Measured laid flat, in <span id="size-unit-word">inches</span>.<span class="size-swipe"> Swipe the tables for bigger sizes.</span></p>
+        <div class="unit-switch" role="group" aria-label="Units">
+          <button type="button" data-unit="in" aria-pressed="true">in</button>
+          <button type="button" data-unit="cm" aria-pressed="false">cm</button>
+        </div>
+      </div>
+      <div class="size-block">
+        <h3>Hoodies</h3>
+        <div class="size-table-wrap" role="region" aria-label="Hoodie measurements" tabindex="0">
+          <table class="size-table">
+            <thead><tr><th scope="col">Size</th><th scope="col">XS</th><th scope="col">S</th><th scope="col">M</th><th scope="col">L</th><th scope="col">XL</th><th scope="col">2XL</th><th scope="col">3XL</th><th scope="col">4XL</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Length</th><td data-in="27">27</td><td data-in="28">28</td><td data-in="29">29</td><td data-in="30">30</td><td data-in="31">31</td><td data-in="31.5">31.5</td><td data-in="32">32</td><td data-in="32.5">32.5</td></tr>
+              <tr><th scope="row">Chest</th><td data-in="20">20</td><td data-in="21">21</td><td data-in="22">22</td><td data-in="23">23</td><td data-in="24">24</td><td data-in="25">25</td><td data-in="26">26</td><td data-in="27">27</td></tr>
+              <tr><th scope="row">Sleeve</th><td data-in="23">23</td><td data-in="23.5">23.5</td><td data-in="24">24</td><td data-in="25">25</td><td data-in="25.5">25.5</td><td data-in="26.5">26.5</td><td data-in="27.5">27.5</td><td data-in="28">28</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="size-block">
+        <h3>Pants</h3>
+        <div class="size-table-wrap" role="region" aria-label="Pants measurements" tabindex="0">
+          <table class="size-table">
+            <thead><tr><th scope="col">Size</th><th scope="col">XS</th><th scope="col">S</th><th scope="col">M</th><th scope="col">L</th><th scope="col">XL</th><th scope="col">2XL</th><th scope="col">3XL</th><th scope="col">4XL</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Length</th><td data-in="39">39</td><td data-in="40">40</td><td data-in="41">41</td><td data-in="42">42</td><td data-in="43">43</td><td data-in="44">44</td><td data-in="45">45</td><td data-in="46">46</td></tr>
+              <tr><th scope="row">Waist</th><td data-in="17">17</td><td data-in="18">18</td><td data-in="19">19</td><td data-in="20">20</td><td data-in="21">21</td><td data-in="22">22</td><td data-in="23">23</td><td data-in="24">24</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <ul class="size-how">
+        <li><strong>Chest:</strong> armpit to armpit across the front. Double it for all the way around.</li>
+        <li><strong>Length:</strong> top of the shoulder down to the hem. For pants, the waistband down to the hem.</li>
+        <li><strong>Sleeve:</strong> shoulder seam to the end of the cuff.</li>
+        <li><strong>Waist:</strong> straight across the waistband, laid flat.</li>
+      </ul>
+      <p class="size-tip"><strong>Easiest check:</strong> lay a hoodie you love flat, measure it the same way, and pick the closest size.</p>
+      <p class="size-tip">Our model is 5'7" and wears a large. The varsity jacket runs small, so size up on that one. Beanies are one size.</p>
+      <p class="size-tip">Still not sure? <a href="mailto:minimaruclothing@gmail.com?subject=Which%20size%3F&amp;body=Height%3A%20%0AUsual%20size%3A%20%0AWhich%20piece%3A%20%0A">Email us</a> your height and usual size and we'll help you pick. Wrong size anyway? We swap it within 14 days of delivery.</p>
     </section>
 
     <section class="wrap section support-narrow" aria-labelledby="answers-title">
@@ -80,7 +129,7 @@
         </details>
         <details>
           <summary>How do your pieces fit?</summary>
-          <p>Relaxed. If you're between sizes or want a looser fit, size up. And if it still isn't right, we'll swap it. See below.</p>
+          <p>True to size, with a relaxed cut. If you're between sizes or want a looser fit, size up. Exact measurements are in the <a href="#size-guide">size guide</a> above, and if it still isn't right, we'll swap it.</p>
         </details>
         <details>
           <summary>My package says delivered but it isn't here.</summary>
@@ -88,6 +137,8 @@
         </details>
       </div>
     </section>
+
+
 
     <section class="support-returns" aria-labelledby="returns-title">
       <div class="wrap section support-narrow">
@@ -197,6 +248,7 @@
     <div class="wrap footer-inner">
       <span>© <span id="year">2026</span> Minimaru Clothing</span>
       <span class="footer-links">
+        <a href="#size-guide">Size guide</a>
         <a href="https://www.etsy.com/shop/minimalanimeclothes" target="_blank" rel="noopener">Etsy</a>
         <a class="ig" id="ig-link-footer" href="https://www.instagram.com/minimaruclothing/" target="_blank" rel="noopener" aria-label="Minimaru on Instagram" title="@minimaruclothing"><svg class="ig-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a class="ig" id="x-link-footer" href="https://x.com/minimaruclothes" target="_blank" rel="noopener" aria-label="Minimaru on X (Twitter)" title="@minimaruclothes"><svg class="ig-icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.34l4.37 5.78L17.75 3zm-1.08 16.18h1.7L7.4 4.73H5.58l11.09 14.45z"/></svg></a>
@@ -206,6 +258,25 @@
 
   <script src="../config.js"></script>
   <script src="../nav.js"></script>
+  <script>
+    // Size guide: switch the tables between inches and centimetres.
+    (function () {
+      var cells = document.querySelectorAll(".size-table td[data-in]");
+      var word = document.getElementById("size-unit-word");
+      var btns = document.querySelectorAll(".unit-switch button");
+      [].forEach.call(btns, function (b) {
+        b.addEventListener("click", function () {
+          var cm = b.getAttribute("data-unit") === "cm";
+          [].forEach.call(cells, function (td) {
+            var n = parseFloat(td.getAttribute("data-in"));
+            td.textContent = cm ? String(Math.round(n * 2.54)) : td.getAttribute("data-in");
+          });
+          word.textContent = cm ? "centimetres" : "inches";
+          [].forEach.call(btns, function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        });
+      });
+    })();
+  </script>
   <script>
     (function () {
       var c = window.MINIMARU_CONFIG || {};
