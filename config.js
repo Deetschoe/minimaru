@@ -19,5 +19,11 @@ window.MINIMARU_CONFIG = {
   // December 23, 2026 at 3:00 PM EST (-05:00). The date wording itself is in index.html.
   DROP_AT: "2026-12-23T15:00:00-05:00",
 
+  // Creator program: when this round's applications close. The countdown on /creators counts down to it, and once
+  // it passes the form stops taking applications and the page says the round is closed.
+  // December 16, 2026 at 12:00 AM EST, so applications run through the end of December 15.
+  // The wording (deadline, "hear back by") is in creators.html: change it there too for the next round.
+  CREATOR_CLOSE_AT: "2026-12-16T00:00:00-05:00",
+
   INSTAGRAM_URL: "https://www.instagram.com/minimaruclothing/",
 };

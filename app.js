@@ -4,6 +4,9 @@
   var CONFIG = window.MINIMARU_CONFIG || {};
   var MIN = CONFIG.MIN_PICKS || 2;
   var MAX = CONFIG.MAX_PICKS || 4;
+  // This round's deadline. After it, nothing can be picked or sent.
+  var CLOSE_AT = CONFIG.CREATOR_CLOSE_AT ? new Date(CONFIG.CREATOR_CLOSE_AT).getTime() : NaN;
+  function isClosed() { return !isNaN(CLOSE_AT) && Date.now() >= CLOSE_AT; }
   var PRODUCTS = (window.MINIMARU_PRODUCTS || []).filter(function (p) { return !p.hidden; });
   var BY_ID = {};
   PRODUCTS.forEach(function (p) { BY_ID[p.id] = p; });
@@ -58,6 +61,7 @@
   // ---------- picks state ----------
 
   function togglePick(p) {
+    if (isClosed()) return;
     var i = pickIndex(p.id);
     if (i !== -1) picks.splice(i, 1);
     else if (picks.length < MAX) picks.push({ id: p.id, size: isOneSize(p) ? p.sizes[0] : "" });
@@ -259,6 +263,7 @@
 
   function currentStep() {
     if (!$("#success").hidden) return 3;
+    if (isClosed()) return 1;
     var h = location.hash;
     if (picks.length < MIN || (h !== "#sizes" && h !== "#apply")) return 1;
     var sized = picks.every(function (k) { return k.size; });
@@ -273,8 +278,8 @@
     $("#screen-pick").hidden = step !== 1;
     $("#sizes").hidden = step !== 2;
     $("#apply").hidden = step !== 3;
-    $("#pickbar").hidden = step !== 1;
-    document.body.classList.toggle("has-pickbar", step === 1);
+    $("#pickbar").hidden = step !== 1 || isClosed();
+    document.body.classList.toggle("has-pickbar", step === 1 && !isClosed());
     if (moved) {
       window.scrollTo(0, 0);
       if (step === 2) $("#sizes-title").focus({ preventScroll: true });
@@ -330,7 +335,7 @@
     // Picks
     var picksError = "";
     var n = completePicks().length;
-    if (n < MIN) picksError = "Pick at least " + MIN + " designs (you have " + n + ").";
+    if (n < MIN) picksError = "Pick at least " + MIN + (MIN === 1 ? " design" : " designs") + " (you have " + n + ").";
     else if (n > MAX) picksError = "Pick no more than " + MAX + " designs.";
     setError($("#picks-error"), picksError);
     if (picksError) firstBad = $("#change-picks");
@@ -359,6 +364,11 @@
 
     var data = validate(form);
     if (!data) return;
+
+    if (isClosed()) {
+      setError(formError, "Applications for this round are closed. Apply again for the next drop.");
+      return;
+    }
 
     if (!CONFIG.SHEET_ENDPOINT) {
       setError(formError, "Applications aren't switched on yet. Check back soon, or message us on Instagram.");
@@ -459,6 +469,43 @@
     }
   }
 
+  // ---------- this round: countdown, then freeze ----------
+  // Counts down to CREATOR_CLOSE_AT. When it reaches zero the page switches to "closed": no picking, no sending.
+
+  function two(n) { return n < 10 ? "0" + n : String(n); }
+  function initRound() {
+    var box = $("#round-countdown");
+    if (isNaN(CLOSE_AT) || !box) return;
+    var parts = ["days", "hrs", "min", "sec"].map(function (label) {
+      var b = el("b", { text: "0" }), t = document.createTextNode(" " + label);
+      box.appendChild(el("span", { class: "cd-unit" }, [b, t]));
+      return { b: b, t: t };
+    });
+    var timer = null;
+    function tick() {
+      var ms = CLOSE_AT - Date.now();
+      if (ms <= 0) { closeRound(); if (timer) clearInterval(timer); return; }
+      var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+      parts[0].b.textContent = String(d); parts[0].t.nodeValue = d === 1 ? " day" : " days";
+      parts[1].b.textContent = two(h); parts[2].b.textContent = two(m); parts[3].b.textContent = two(s);
+      box.hidden = false;
+    }
+    tick();
+    if (!isClosed()) timer = setInterval(tick, 1000);
+  }
+  function closeRound() {
+    document.body.classList.add("is-closed");
+    $("#round-countdown").hidden = true;
+    $("#round-eyebrow").textContent = "Applications are closed";
+    $("#round-text").innerHTML = "This round is closed. Everyone who applied hears back by <strong>December 16</strong>. We'll open more spots in the future.";
+    $("#creator-announce").textContent = "Creator program · this round is closed";
+    var lede = document.querySelector("#screen-pick .lede");
+    if (lede) lede.textContent = "Applications for this round are closed. Have a look at the designs, and apply again for the next drop.";
+    picks = [];
+    render();
+    applyStep();
+  }
+
   // ---------- init ----------
 
   function init() {
@@ -480,6 +527,7 @@
 
     $("#apply-form").addEventListener("submit", submit);
     $("#copy-link").addEventListener("click", copyShareLink);
+    initRound();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
