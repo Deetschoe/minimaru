@@ -49,3 +49,6 @@
 .dropbar-list button { background: none; border: 0; padding: 10px 0; font: inherit; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .dropbar .btn { flex: 0 0 auto; min-width: 132px; }
 body.has-dropbar .site-footer { padding-bottom: 76px; }
+
+/* The limited-run note under the lede. */
+.drop-limited-note { margin: -6px auto 24px; max-width: 56ch; padding: 12px 18px; border-radius: 2px; background: #f6f6f4; font-size: 15px; line-height: 1.5; }

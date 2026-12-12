@@ -219,7 +219,8 @@
     var actions = $("drop-actions"), teasers = $("drop-teasers"), shop = $("drop-shop");
     var grid = $("drop-grid"), terms = $("drop-terms"), announce = $("drop-announce");
     var hasOpen = !isNaN(opens), hasClose = !isNaN(closes);
-    var shipText = D.shipsBy ? "Orders ship by " + D.shipsBy + "." : "";
+    var shipText = D.shipsBy ? "Orders ship by " + D.shipsBy + "." : "Orders typically ship 2–3 weeks after the drop opens.";
+    var NOTE = " · Limited run, no restock planned";
 
     h1.textContent = title + ".";
     if (shipText) $("drop-ship-line").textContent = shipText;
@@ -232,8 +233,8 @@
       lede.textContent = late || !hasOpen
         ? "Opening soon. Pre-orders stay open for a short time, then close so production can begin."
         : "Pre-orders open " + day(opens) + " at " + time(opens) + "." +
-          (hasClose ? " They close " + day(closes) + " so production can begin." : "");
-      if (hasOpen && !late) announce.textContent = title.replace(/ drop$/i, "") + " · " + day(opens) + ", " + time(opens);
+          (hasClose ? " They stay open for 2 weeks and close " + day(closes) + " so production can begin." : " They stay open for 2 weeks.");
+      if (hasOpen && !late) announce.textContent = title.replace(/ drop$/i, "") + " · " + day(opens) + ", " + time(opens) + NOTE;
       setCountdown(late ? NaN : opens);
       actions.hidden = false;
       var showPieces = st === "before" && D.showProductsBeforeOpen;
@@ -246,7 +247,7 @@
     } else if (st === "open") {
       eyebrow.textContent = "Pre-order open";
       lede.textContent = (hasClose ? "Pre-orders close " + day(closes) + " at " + time(closes) + ". " : "") + "After that, these pieces go into production.";
-      announce.textContent = "Pre-orders open" + (hasClose ? " · closes " + day(closes) + ", " + time(closes) : "");
+      announce.textContent = "Pre-orders open" + (hasClose ? " · closes " + day(closes) + ", " + time(closes) : "") + NOTE;
       setCountdown(hasClose ? closes : NaN);
       actions.hidden = true;
       teasers.hidden = true;

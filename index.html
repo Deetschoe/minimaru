@@ -46,7 +46,7 @@
   <!-- Tapping the bar offers a Google Calendar reminder for the drop (made from DROP_AT in config.js; the event is
        named after data-name). -->
   <div class="announce">
-    <button type="button" class="drop-date" id="drop-date" data-name="Drop v1" aria-expanded="false" aria-controls="drop-cal">Drop v1 · December 23, 3 PM EST <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
+    <button type="button" class="drop-date" id="drop-date" data-name="Drop v1" aria-expanded="false" aria-controls="drop-cal">Drop v1 · December 23, 3 PM EST <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><span class="announce-note">Limited run · No restock planned</span>
     <div class="drop-cal" id="drop-cal" hidden>
       <p>Set a reminder on your calendar?</p>
       <a class="btn btn-primary" id="drop-cal-google" href="https://calendar.google.com/calendar/" target="_blank" rel="noopener">Add to Google Calendar</a>
@@ -126,6 +126,7 @@
             <h2 id="drop-title">Sign up for Drop v1.</h2>
             <p class="drop-pitch" id="drop-pitch"><span class="drop-when" id="drop-when" hidden></span> Get <strong>15% off</strong> the drop.</p>
             <p class="drop-gone" id="drop-gone">Once the drop starts, the code is gone.</p>
+            <p class="drop-limited"><strong>A limited run.</strong> Pre-orders stay open for 2 weeks. Shipping prep starts right away, and orders typically ship 2–3 weeks after the drop opens. We most likely won't restock these designs.</p>
             <form class="crew-form" id="drop-form" data-msg="drop-msg" novalidate>
               <label class="sr-only" for="drop-email">Your email</label>
               <input id="drop-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Your email" maxlength="120" aria-describedby="drop-msg" required>
@@ -148,7 +149,7 @@
         </div>
       </div>
       <div class="dropzone-strip">
-        <p class="wrap"><span>Free shipping on any two clothing pieces</span><span>Pre-orders stay open 2 weeks</span></p>
+        <p class="wrap"><span>Pre-orders stay open 2 weeks</span><span>Ships 2–3 weeks after the drop opens</span><span>No restock planned</span><span>Free shipping on any two clothing pieces</span></p>
       </div>
     </section>
 

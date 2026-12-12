@@ -1134,3 +1134,12 @@ button.card-tap {
 }
 /* Size guide sits at the end of the Collections menu, set apart by a thin line. */
 .nav-menu-list .nav-menu-extra { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 12px; }
+
+/* ---------- limited-run notes (Drop v1) ---------- */
+.announce-note::before { content: "·"; margin: 0 10px; }
+.dropzone .drop-limited { margin: -8px 0 22px; max-width: 46ch; font-size: 14px; line-height: 1.5; color: #d6d6d6; }
+.dropzone .drop-limited strong { color: var(--pineabur); font-weight: 700; }
+@media (max-width: 600px) {
+  .announce-note { display: block; margin-top: 2px; }
+  .announce-note::before { content: none; }
+}
