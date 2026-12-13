@@ -93,7 +93,7 @@ window.MINIMARU_SHOP = [
     name: "Pineabur Brown Hoodie",
     category: "Hoodies & Crewnecks",
     series: "Pineabur",
-    price: 29.25,
+    price: 45.0,
     stock: 114,
     images: 4,
     etsy: "https://www.etsy.com/listing/1851944290/pineabur-cute-japan-brown-hoodie",
@@ -104,15 +104,14 @@ window.MINIMARU_SHOP = [
     notes: [
       "Every Order Comes with FREE Anime Clothing Stickers",
       "International orders may incur an import fee"
-    ],
-    was: 45.0
+    ]
   },
   {
     id: "pineapple-brown-hoodie",
     name: "Pineapple Japanese Brown Hoodie",
     category: "Hoodies & Crewnecks",
     series: "Pineabur",
-    price: 26.0,
+    price: 30.0,
     stock: 140,
     images: 2,
     etsy: "https://www.etsy.com/listing/1866144535/pineapple-japanese-brown-hoodie",
@@ -131,7 +130,7 @@ window.MINIMARU_SHOP = [
     name: "Pineabur Black Crewneck: Japan Style Cotton Blend Sweatshirt",
     category: "Hoodies & Crewnecks",
     series: "Pineabur",
-    price: 26.0,
+    price: 40.0,
     stock: 129,
     images: 3,
     etsy: "https://www.etsy.com/listing/1851945792/pineabur-cute-japan-black-crewneck",
@@ -142,15 +141,14 @@ window.MINIMARU_SHOP = [
     notes: [
       "Every Order Comes with FREE Anime Clothing Stickers",
       "International orders may incur an import fee"
-    ],
-    was: 40.0
+    ]
   },
   {
     id: "kuja-pirate-hoodie",
     name: "Anime Pirate Hoodie Kuja",
     category: "Hoodies & Crewnecks",
     series: "One Piece",
-    price: 29.25,
+    price: 45.0,
     stock: 147,
     images: 4,
     etsy: "https://www.etsy.com/listing/4594012199/anime-pirate-hoodie-kuja",
@@ -161,8 +159,7 @@ window.MINIMARU_SHOP = [
     notes: [
       "Every Order Comes with FREE Minimaru Clothing Stickers",
       "International orders may incur an import fee"
-    ],
-    was: 45.0
+    ]
   },
   {
     id: "jolyne-cream-hoodie",
@@ -223,7 +220,7 @@ window.MINIMARU_SHOP = [
     name: "Anime SP Varsity Embroidered Jacket",
     category: "Jackets",
     series: "JoJo's Bizarre Adventure",
-    price: 48.75,
+    price: 75.0,
     stock: 39,
     images: 4,
     etsy: "https://www.etsy.com/listing/4594005163/anime-sp-varsity-embroidered-jacket",
@@ -235,15 +232,14 @@ window.MINIMARU_SHOP = [
     notes: [
       "Every Order Comes with FREE Anime Stickers",
       "International orders may incur an import fee"
-    ],
-    was: 75.0
+    ]
   },
   {
     id: "red-hair-pirate-jacket",
     name: "Red Hair Pirate Nylon Zip Up Jacket",
     category: "Jackets",
     series: "One Piece",
-    price: 32.5,
+    price: 37.5,
     stock: 113,
     images: 4,
     etsy: "https://www.etsy.com/listing/1866082665/one-piece-pirate-red-jacket",
@@ -262,7 +258,7 @@ window.MINIMARU_SHOP = [
     name: "Wano Kimono Design Zip Up Jacket",
     category: "Jackets",
     series: "One Piece",
-    price: 29.25,
+    price: 33.75,
     stock: 88,
     images: 3,
     etsy: "https://www.etsy.com/listing/1851888098/one-piece-pirate-custom-jacket",
@@ -369,7 +365,7 @@ window.MINIMARU_SHOP = [
     name: "Yellow Bear Beanie – Pineabur Acrylic Knit Hat",
     category: "Headwear",
     series: "Pineabur",
-    price: 13.0,
+    price: 20.0,
     stock: 89,
     images: 2,
     etsy: "https://www.etsy.com/listing/1866073343/cute-bear-beanie-pineabur",
@@ -379,15 +375,14 @@ window.MINIMARU_SHOP = [
     notes: [
       "Every Order Comes with FREE Anime Stickers",
       "International orders may incur an import fee"
-    ],
-    was: 20.0
+    ]
   },
   {
     id: "red-hair-pirates-beanie",
     name: "Anime Red Hair Pirates Red Beanie",
     category: "Headwear",
     series: "One Piece",
-    price: 13.0,
+    price: 20.0,
     stock: 57,
     images: 3,
     etsy: "https://www.etsy.com/listing/1866137981/anime-red-hair-pirates-red-beanie",
@@ -397,15 +392,14 @@ window.MINIMARU_SHOP = [
     notes: [
       "Every Order Comes with FREE Anime Stickers",
       "International orders may incur an import fee"
-    ],
-    was: 20.0
+    ]
   },
   {
     id: "pineabur-bucket-hat",
     name: "Pineabur Bucket Hat",
     category: "Headwear",
     series: "Pineabur",
-    price: 9.75,
+    price: 15.0,
     stock: 71,
     images: 3,
     etsy: "https://www.etsy.com/listing/1866077351/pineabur-bucket-hat",
@@ -415,15 +409,14 @@ window.MINIMARU_SHOP = [
     notes: [
       "Every Order Comes with FREE Anime Stickers",
       "International orders may incur an import fee"
-    ],
-    was: 15.0
+    ]
   },
   {
     id: "pineabur-plushie",
     name: "Pineabur Plushie: Super Soft Cuddly Comfort",
     category: "Goods",
     series: "Pineabur",
-    price: 5.84,
+    price: 8.99,
     stock: 485,
     images: 4,
     etsy: "https://www.etsy.com/listing/1866078707/pineabur-plushie-super-soft-cuddly",
@@ -431,38 +424,35 @@ window.MINIMARU_SHOP = [
       "Super Soft Premium Plush Material, Perfect Cuddly Size, High-Quality Stitching for lasting comfort",
       "14 inches tall by 5 inches wide"
     ],
-    notes: [],
-    was: 8.99
+    notes: []
   },
   {
     id: "pineabur-key-chain",
     name: "Pineabur Key Chain",
     category: "Goods",
     series: "Pineabur",
-    price: 6.5,
+    price: 10.0,
     stock: 50,
     images: 4,
     etsy: "https://www.etsy.com/listing/4594031126/pineabur-key-chain",
     description: [
       "Premium Keychain"
     ],
-    notes: [],
-    was: 10.0
+    notes: []
   },
   {
     id: "pineabur-air-freshener",
     name: "Pineabur Air Freshener",
     category: "Goods",
     series: "Pineabur",
-    price: 5.84,
+    price: 8.99,
     stock: 50,
     images: 3,
     etsy: "https://www.etsy.com/listing/4594026278/pineabur-air-freshener",
     description: [
       "Premium air freshener, New Car Smell. Lasts for many months up to a year."
     ],
-    notes: [],
-    was: 8.99
+    notes: []
   },
   {
     id: "anime-sticker-slap",
