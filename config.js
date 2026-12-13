@@ -9,7 +9,7 @@
     and the swap/return form on the support page opens an email instead.
 */
 window.MINIMARU_CONFIG = {
-  SHEET_ENDPOINT: "",
+  SHEET_ENDPOINT: "https://script.google.com/macros/s/AKfycbwJ9_LHWDEMoCUQBZG7bJOtP61Zl-Id0-__SL97AmdU4_vTMLww306CB4Nkj67u426u/exec",
 
   // Creator application: how many designs someone must / may pick.
   MIN_PICKS: 1,
