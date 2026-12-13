@@ -86,7 +86,7 @@ window.MINIMARU_PRODUCTS = [
   },
   {
     id: "jolyne-cream-hoodie",
-    name: "Joylne Embroidered Cream Hoodie",
+    name: "Jolyne Embroidered Cream Hoodie",
     category: "Hoodies & Crewnecks",
     sizes: SIZES_FULL,
     soldOut: ["S", "M", "XL", "2XL", "3XL"],

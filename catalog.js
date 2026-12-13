@@ -166,7 +166,7 @@ window.MINIMARU_SHOP = [
   },
   {
     id: "jolyne-cream-hoodie",
-    name: "Anime Joylne, Embroidered Cream Hoodie",
+    name: "Anime Jolyne, Embroidered Cream Hoodie",
     category: "Hoodies & Crewnecks",
     series: "JoJo's Bizarre Adventure",
     price: 45.0,
