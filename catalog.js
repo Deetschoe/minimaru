@@ -90,7 +90,7 @@ window.MINIMARU_SHOP = [
   },
   {
     id: "pineabur-brown-hoodie",
-    name: "Brown Cotton Hoodie: Japanese Anime Style",
+    name: "Pineabur Brown Hoodie",
     category: "Hoodies & Crewnecks",
     series: "Pineabur",
     price: 29.25,
@@ -166,7 +166,7 @@ window.MINIMARU_SHOP = [
   },
   {
     id: "jolyne-cream-hoodie",
-    name: "Anime Jolyne, Embroidered Cream Hoodie",
+    name: "Anime Jolyne Embroidered Cream Hoodie",
     category: "Hoodies & Crewnecks",
     series: "JoJo's Bizarre Adventure",
     price: 45.0,
@@ -184,7 +184,7 @@ window.MINIMARU_SHOP = [
   },
   {
     id: "tusk-black-hoodie",
-    name: "Anime Tusk, Embroidered Black Hoodie",
+    name: "Anime Tusk Embroidered Black Hoodie",
     category: "Hoodies & Crewnecks",
     series: "JoJo's Bizarre Adventure",
     price: 45.0,
@@ -220,7 +220,7 @@ window.MINIMARU_SHOP = [
   },
   {
     id: "sp-varsity-jacket",
-    name: "Anime SP Varsity, Embroidered Jacket",
+    name: "Anime SP Varsity Embroidered Jacket",
     category: "Jackets",
     series: "JoJo's Bizarre Adventure",
     price: 48.75,
@@ -259,7 +259,7 @@ window.MINIMARU_SHOP = [
   },
   {
     id: "wano-kimono-jacket",
-    name: "Kimono Design Wano, Zip Up Jacket",
+    name: "Wano Kimono Design Zip Up Jacket",
     category: "Jackets",
     series: "One Piece",
     price: 29.25,
@@ -351,7 +351,7 @@ window.MINIMARU_SHOP = [
   },
   {
     id: "scared-boy-shirt",
-    name: "Anime Scared Boy Design, Blue Shirt",
+    name: "Anime Scared Boy Design Blue Shirt",
     category: "Shirts",
     series: "Demon Slayer",
     price: 25.0,
@@ -451,7 +451,7 @@ window.MINIMARU_SHOP = [
   },
   {
     id: "pineabur-air-freshener",
-    name: "Pineabur Air freshener",
+    name: "Pineabur Air Freshener",
     category: "Goods",
     series: "Pineabur",
     price: 5.84,
@@ -466,7 +466,7 @@ window.MINIMARU_SHOP = [
   },
   {
     id: "anime-sticker-slap",
-    name: "Anime Sticker Slap - Waterproof Highquality",
+    name: "Anime Sticker Slap - Waterproof High-Quality",
     category: "Goods",
     series: ["One Piece", "JoJo's Bizarre Adventure", "Demon Slayer"],
     price: 7.5,
