@@ -735,7 +735,7 @@ button.card-tap {
 
 /* ---------- creators: copy link ---------- */
 
-.share-row { margin: -8px 0 0; }
+.share-row { margin: 0; }
 .share-link {
   display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
   font: inherit; font-size: 13px; color: var(--ink); background: #fff; cursor: pointer;
@@ -890,9 +890,6 @@ button.card-tap {
 .creators-title { font-size: clamp(30px, 4.2vw, 44px) !important; line-height: 1.1 !important; max-width: 14ch; }
 
 /* ---------- creator page: the deal, step labels, the 3-videos box ---------- */
-.deal { list-style: none; counter-reset: deal; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 860px; margin: 0 auto 26px; padding: 0; }
-.deal li { counter-increment: deal; flex: 1 1 220px; display: flex; gap: 10px; align-items: baseline; padding: 14px 16px; background: var(--soft); text-align: left; font-size: 15px; line-height: 1.4; }
-.deal li::before { content: counter(deal); flex: 0 0 auto; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; }
 .step-of { margin: 4px 0 0; font-size: 14px; }
 .check { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--line); cursor: pointer; font-size: 15px; line-height: 1.45; }
 .check input { flex: 0 0 auto; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ink); }
@@ -1095,8 +1092,9 @@ button.card-tap {
   #crew .feature-photo { order: -1; aspect-ratio: 16 / 10; max-height: none; }
 }
 
-/* Creator program: the note under the three steps about missing designs. */
-.stock-note { max-width: 640px; margin: -8px auto 22px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+/* Creator program: under the designs, the note about missing designs and the copy-link button. */
+.after-grid { margin-top: 36px; text-align: center; }
+.stock-note { max-width: 560px; margin: 0 auto 16px; font-size: 14px; line-height: 1.5; color: var(--muted); }
 
 /* ---------- Size guide (support page) ---------- */
 #size-guide { scroll-margin-top: 80px; }
@@ -1144,17 +1142,19 @@ button.card-tap {
   .announce-note::before { content: none; }
 }
 
-/* ---------- creators: this round (countdown, reply date) and what we look for ---------- */
-.round { max-width: 640px; margin: 0 auto 22px; padding: 22px 24px; background: var(--ink); color: #fff; border-radius: 2px; }
+/* ---------- creators: a short intro so the designs start near the top, and the dark reply-date strip ---------- */
+.creator-intro { padding-top: 40px; padding-bottom: 0; }
+.creator-intro h1 { margin-bottom: 10px; }
+.creator-intro .lede { max-width: 560px; margin-bottom: 18px; }
+.creator-intro + .section { padding-top: 32px; }
+@media (max-width: 600px) {
+  .creator-intro { padding-top: 24px; }
+  .creator-intro .lede { margin-bottom: 14px; font-size: 16px; }
+  .creator-intro + .section { padding-top: 24px; }
+}
+.round { max-width: 560px; margin: 0 auto; padding: 12px 18px; background: var(--ink); color: #fff; border-radius: 2px; }
 .round-eyebrow { margin: 0 0 10px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--pineabur); }
 .round-countdown { justify-content: center; margin: 0 0 14px; }
-.round-text { margin: 0 auto; max-width: 52ch; font-size: 15px; line-height: 1.55; color: #d6d6d6; }
+.round-text { margin: 0 auto; font-size: 14px; line-height: 1.5; color: #d6d6d6; }
 .round-text strong { color: #fff; }
-.round-again { margin-top: 10px; color: #a9a9a9; font-size: 14px; }
-.look-for { max-width: 640px; margin: 0 auto 22px; text-align: left; }
-.look-for h2 { margin: 0 0 10px; font-size: 18px; text-align: center; }
-.look-for ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.look-for li { padding: 14px 16px; border: 1px solid var(--line); font-size: 14px; line-height: 1.45; color: var(--muted); }
-.look-for li b { display: block; margin-bottom: 4px; color: var(--ink); font-size: 15px; }
-@media (max-width: 700px) { .look-for ul { grid-template-columns: minmax(0, 1fr); } }
 body.is-closed #product-grid .card { cursor: default; }

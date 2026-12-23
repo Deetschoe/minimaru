@@ -109,7 +109,7 @@
     PRODUCTS.forEach(function (p) {
       if (activeFilter !== "All" && p.category !== activeFilter) return;
       var gone = available(p).length === 0;
-      var badge = el("span", { class: "badge badge-picked", text: "✓ Picked", hidden: true });
+      var badge = el("span", { class: "badge badge-picked", text: "✓ Added", hidden: true });
 
       var card = el("button", {
         type: "button",
@@ -248,12 +248,12 @@
   function renderCounts() {
     var n = picks.length;
     $("#picks-count").textContent = "(" + completePicks().length + ")";
-    $("#design-count").textContent = PRODUCTS.length + " designs · pick " + (MIN > 1 ? MIN + " to " + MAX : "up to " + MAX);
+    $("#design-count").textContent = PRODUCTS.length + " designs";
 
     var text;
     if (n === 0) text = "Tap up to " + MAX + " designs";
-    else if (n < MIN) text = n + " picked · choose at least " + MIN;
-    else text = n + " of " + MAX + " picked";
+    else if (n < MIN) text = n + " added · choose at least " + MIN;
+    else text = n + " of " + MAX + " added";
     $("#pickbar-text").textContent = text;
     $("#pickbar-cta").disabled = n < MIN;
     if (completePicks().length >= MIN) setError($("#picks-error"), "");
@@ -335,8 +335,8 @@
     // Picks
     var picksError = "";
     var n = completePicks().length;
-    if (n < MIN) picksError = "Pick at least " + MIN + (MIN === 1 ? " design" : " designs") + " (you have " + n + ").";
-    else if (n > MAX) picksError = "Pick no more than " + MAX + " designs.";
+    if (n < MIN) picksError = "Choose at least " + MIN + (MIN === 1 ? " design" : " designs") + " (you have " + n + ").";
+    else if (n > MAX) picksError = "Choose no more than " + MAX + " designs.";
     setError($("#picks-error"), picksError);
     if (picksError) firstBad = $("#change-picks");
 
@@ -497,13 +497,24 @@
     document.body.classList.add("is-closed");
     $("#round-countdown").hidden = true;
     $("#round-eyebrow").textContent = "Applications are closed";
-    $("#round-text").innerHTML = "This round is closed. Everyone who applied hears back by <strong>December 16</strong>. We'll open more spots in the future.";
+    $("#round-eyebrow").hidden = false;
+    $("#round-text").textContent = "Applications are closed for now. We'll open more spots soon.";
     $("#creator-announce").textContent = "Creator program · this round is closed";
     var lede = document.querySelector("#screen-pick .lede");
     if (lede) lede.textContent = "Applications for this round are closed. Have a look at the designs, and apply again for the next drop.";
     picks = [];
     render();
     applyStep();
+  }
+
+  // ---------- monthly batches ----------
+  // The date of the next replies is written in creators.html. Once CREATOR_BATCH_AT has passed, hide the wording
+  // that names it and show the wording that doesn't, so the page never points at a date that's gone.
+  function initBatch() {
+    var at = CONFIG.CREATOR_BATCH_AT ? new Date(CONFIG.CREATOR_BATCH_AT).getTime() : NaN;
+    var past = isNaN(at) || Date.now() >= at;
+    Array.prototype.forEach.call(document.querySelectorAll(".batch-dated"), function (n) { n.hidden = past; });
+    Array.prototype.forEach.call(document.querySelectorAll(".batch-undated"), function (n) { n.hidden = !past; });
   }
 
   // ---------- init ----------
@@ -527,6 +538,7 @@
 
     $("#apply-form").addEventListener("submit", submit);
     $("#copy-link").addEventListener("click", copyShareLink);
+    initBatch();
     initRound();
   }
 

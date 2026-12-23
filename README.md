@@ -137,6 +137,7 @@ It needs `cwebp` (`brew install webp`) and only redoes photos that changed.
 
 - The "Copy link to send a friend" button under the intro copies that address. It is the `data-url` on the `copy-link` button in `creators.html`; the code is the "share link" part of `app.js`.
 - Links inside the site still point at `creators.html` so the local preview (section 3) keeps working.
+- **Monthly batches:** applications stay open and replies go out once a month. For the next batch, change the date in `creators.html` (three places, each marked `batch-dated`) and `CREATOR_BATCH_AT` in `config.js`. After that date the page drops the date by itself and says "once a month".
 - The page ends with a shorter strip of the footer art (`footer-art is-small`).
 
 `vercel.json` also sends three standard safety headers on every page (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`). They need no upkeep.

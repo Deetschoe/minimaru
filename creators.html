@@ -19,11 +19,11 @@
   <!-- Wordmark font: loaded without holding up the first paint. -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&amp;text=Minimaru%20ClothingCLOTHINGStickerSlaps&amp;display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&amp;text=Minimaru%20ClothingCLOTHINGStickerSlaps&amp;display=swap"></noscript>
-  <link rel="stylesheet" href="styles.css?v=20261212m">
+  <link rel="stylesheet" href="styles.css?v=20261223a">
 </head>
 <body>
 
-  <div class="announce" id="creator-announce">Creator program · applications close December 15, 11:59 PM EST</div>
+  <div class="announce" id="creator-announce">Creator program<span class="batch-dated"> · next replies January 3</span><span class="batch-undated" hidden> · replies once a month</span></div>
 
   <header class="site-header">
     <div class="wrap header-inner">
@@ -53,39 +53,19 @@
   <main>
 
     <div id="screen-pick">
-    <section class="intro wrap">
-      <h1>Pick the pieces you'll wear.</h1>
-      <p class="lede">Choose up to 4 pieces you'd actually style and wear on camera. Next we'll ask your sizes, then a few quick questions.</p>
-      <!-- The deal, in three steps. Change the video count or length here and in the checkbox near the bottom. -->
-      <ol class="deal">
-        <li><span><b>Pick</b> the pieces that fit your style.</span></li>
-        <li><span><b>We send them</b> to you if it's a fit.</span></li>
-        <li><span><b>Post at least 3 videos</b> wearing them, about 25 to 30 seconds each.</span></li>
-      </ol>
-      <!-- This round. The countdown and the freeze come from CREATOR_CLOSE_AT in config.js; the dates in the text are
-           written here. For the next round, change both. -->
+    <!-- Kept short on purpose, so the designs start near the top. Change the video count here and in the checkbox
+         near the bottom (that one also gives the length). -->
+    <section class="intro creator-intro wrap">
+      <h1>Creator program</h1>
+      <p class="lede">Choose up to 4 pieces. If it's a fit, we send them and you post at least 3 short videos wearing them. No experience needed.</p>
+      <!-- Monthly batches. The date is written here (three places on this page: the bar at the top, this block and the
+           "Application sent" message) and in CREATOR_BATCH_AT in config.js. For the next batch, change both.
+           Once that date passes, the "batch-dated" wording hides itself and the "batch-undated" wording shows. -->
       <div class="round" id="round">
-        <p class="round-eyebrow" id="round-eyebrow">This round closes in</p>
+        <p class="round-eyebrow" id="round-eyebrow" hidden></p>
         <p class="countdown round-countdown" id="round-countdown" hidden></p>
-        <p class="round-text" id="round-text">Applications close December 15 at 11:59 PM EST. <strong>You'll hear back by December 16</strong> on whether we're moving forward with you. We'll invite a few creators this round, and open more spots in the future.</p>
-        <p class="round-text round-again">Not picked this time? Apply again for the next drop. Resend your videos, or try some new ones.</p>
+        <p class="round-text" id="round-text">We reply once a month. <span class="batch-dated"><strong>Next replies go out January 3.</strong> Don't hear back by then? Apply again next month.</span><span class="batch-undated" hidden>Don't hear back within a month? Apply again.</span></p>
       </div>
-      <div class="look-for">
-        <h2>What we look for</h2>
-        <ul>
-          <li><b>You don't have to be an expert.</b> Just know how to film a little.</li>
-          <li><b>A natural setting.</b> Show the pieces where you'd actually wear them.</li>
-          <li><b>Good lighting.</b> Daylight or a bright room, so the details show.</li>
-        </ul>
-      </div>
-      <!-- Why a store design might be missing here, and what's coming. -->
-      <p class="stock-note">Don't see a design from our store? It's probably low in stock and almost sold out. We'll add our new designs here once pre-orders for our drops finish. We'll most likely include future designs with your order too, so you may get an early look.</p>
-      <p class="share-row">
-        <button type="button" class="share-link" id="copy-link" data-url="https://www.minimaru.shop/creators">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
-          <span id="copy-link-text" aria-live="polite">Copy link to send a friend</span>
-        </button>
-      </p>
     </section>
 
     <section id="designs" class="wrap section">
@@ -96,6 +76,16 @@
       <div class="filters" id="filters" role="group" aria-label="Filter designs by type"></div>
       <div class="grid" id="product-grid">
         <noscript>This page needs JavaScript turned on to show the designs and the application form.</noscript>
+      </div>
+      <!-- Under the designs: why a store design might be missing, and the link to send a friend. -->
+      <div class="after-grid">
+        <p class="stock-note">Don't see a design from our store? It's probably almost sold out. New designs get added after each drop, and we'll most likely include a future design with your order too.</p>
+        <p class="share-row">
+          <button type="button" class="share-link" id="copy-link" data-url="https://www.minimaru.shop/creators">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
+            <span id="copy-link-text" aria-live="polite">Copy link to send a friend</span>
+          </button>
+        </p>
       </div>
     </section>
     </div>
@@ -201,7 +191,7 @@
 
         <div id="success" class="success" hidden tabindex="-1">
           <h3>Application sent.</h3>
-          <p>Thanks, <span id="success-name"></span>. We read every one. You'll hear back by December 16 at <strong id="success-email"></strong>. Not picked this round? Apply again for the next drop.</p>
+          <p>Thanks, <span id="success-name"></span>. We read every one. <span class="batch-dated">Replies go out January 3</span><span class="batch-undated" hidden>Replies go out once a month</span>, to <strong id="success-email"></strong>. Don't hear back? Apply again next month.</p>
           <ul id="success-picks"></ul>
         </div>
       </div>
