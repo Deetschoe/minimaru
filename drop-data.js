@@ -2,8 +2,8 @@
 window.MINIMARU_DROP = {
   "status": "teaser",
   "title": "JJBA + OP drop",
-  "opensAt": "2026-12-23T15:00:00-05:00",
-  "closesAt": "2027-01-06T15:00:00-05:00",
+  "opensAt": "2027-01-03T15:00:00-05:00",
+  "closesAt": "2027-01-17T15:00:00-05:00",
   "shipsBy": "",
   "showProductsBeforeOpen": false,
   "checkoutBase": "",

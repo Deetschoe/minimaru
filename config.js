@@ -16,8 +16,8 @@ window.MINIMARU_CONFIG = {
   MAX_PICKS: 4,
 
   // Next drop, used for the countdown on the home page.
-  // December 23, 2026 at 3:00 PM EST (-05:00). The date wording itself is in index.html.
-  DROP_AT: "2026-12-23T15:00:00-05:00",
+  // January 3, 2027 at 3:00 PM EST (-05:00). The date wording itself is in index.html.
+  DROP_AT: "2027-01-03T15:00:00-05:00",
 
   // Creator program: when this round's applications close. The countdown on /creators counts down to it, and once
   // it passes the form stops taking applications and the page says the round is closed.
