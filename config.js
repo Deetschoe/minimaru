@@ -16,8 +16,8 @@ window.MINIMARU_CONFIG = {
   MAX_PICKS: 4,
 
   // Next drop, used for the countdown on the home page.
-  // January 3, 2027 at 3:00 PM EST (-05:00). The date wording itself is in index.html.
-  DROP_AT: "2027-01-03T15:00:00-05:00",
+  // January 1, 2027 at 3:00 PM EST (-05:00). The date wording itself is in index.html.
+  DROP_AT: "2027-01-01T15:00:00-05:00",
 
   // Creator program: applications stay open and are answered in monthly batches.
   // CREATOR_BATCH_AT is the end of the day the next replies go out: January 3, 2027 (so midnight EST going into
