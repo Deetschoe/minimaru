@@ -35,6 +35,16 @@ var RETURNS_TAB = 'Returns';
 // Set to '' to turn notes off. Email sign-ups never send a note.
 var NOTIFY_EMAIL = 'minimaruclothing@gmail.com';
 
+// The email with the discount code, sent through Resend the moment someone new signs up.
+// Nothing is sent until SIGNUP_CODE, MAIL_ADDRESS and the API key are all filled in.
+// The API key does NOT go in this file: Project Settings > Script properties > RESEND_API_KEY.
+var SIGNUP_CODE = 'CREW15'; // Must already work at checkout before you fill it in.
+var MAIL_ADDRESS = '';    // Postal address shown at the bottom (US law requires one in marketing email; a PO box is fine).
+var MAIL_FROM = 'Minimaru Clothing <hello@minimaru.shop>';
+var MAIL_REPLY_TO = 'minimaruclothing@gmail.com';
+var DROP_LINE = 'Pre-orders open January 1 at 3 PM EST.';
+var SENT_HEADER = 'Code sent';   // Column C of Sign-ups: when the code went out. Empty = not sent.
+
 var MIN_PICKS = 1;
 var MAX_PICKS = 4;
 
@@ -77,8 +87,91 @@ function doPost(e) {
 // Home page sign-up: just the email. Signing up twice does not add a second row.
 function saveSignup(email) {
   var sheet = getSheet(SIGNUPS_TAB, SIGNUPS_HEADERS);
-  if (!hasEmail(sheet, email)) sheet.appendRow([clean(email, 120), new Date()]);
+  if (hasEmail(sheet, email)) return { ok: true };
+  sheet.appendRow([clean(email, 120), new Date()]);
+  // The sign-up is saved: a mail problem must never turn into an error for the visitor.
+  try { sendCodeToRow(sheet, sheet.getLastRow(), email); } catch (err) { console.error('Code email failed: ' + err); }
   return { ok: true };
+}
+
+// Emails the code and notes the time in column C. Does nothing until the settings are filled in.
+function sendCodeToRow(sheet, row, email) {
+  if (!mailReady()) return false;
+  var head = sheet.getRange(1, 3);
+  if (!head.getValue()) head.setValue(SENT_HEADER).setFontWeight('bold');
+  if (head.getValue() !== SENT_HEADER) throw new Error('Column C of Sign-ups is in use; it must be "' + SENT_HEADER + '"');
+  sendCode(email);
+  sheet.getRange(row, 3).setValue(new Date());
+  return true;
+}
+
+function resendKey() { return PropertiesService.getScriptProperties().getProperty('RESEND_API_KEY'); }
+function mailReady() { return !!(SIGNUP_CODE && MAIL_ADDRESS && resendKey()); }
+
+function sendCode(email) {
+  var bye = 'You got this because you signed up at minimaru.shop. To unsubscribe, reply with "unsubscribe".';
+  var res = UrlFetchApp.fetch('https://api.resend.com/emails', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + resendKey() },
+    muteHttpExceptions: true,
+    payload: JSON.stringify({
+      from: MAIL_FROM,
+      to: [email],
+      reply_to: MAIL_REPLY_TO,
+      subject: 'Your 15% off code for Drop v1',
+      headers: { 'List-Unsubscribe': '<mailto:' + MAIL_REPLY_TO + '?subject=unsubscribe>' },
+      text: 'Welcome aboard.\n\nYour 15% off code for Drop v1: ' + SIGNUP_CODE + '\n\n' + DROP_LINE +
+        '\nhttps://www.minimaru.shop\n\nMinimaru Clothing\n' + MAIL_ADDRESS + '\n' + bye,
+      html: codeEmailHtml(bye)
+    })
+  });
+  if (res.getResponseCode() >= 300) throw new Error('Resend ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 300));
+}
+
+// The email itself. Photos are real product photos in website/assets/email (JPG, because some mail apps can't show webp).
+function codeEmailHtml(bye) {
+  var img = 'https://www.minimaru.shop/assets/email/';
+  return '<div style="background:#ffffff;font-family:Helvetica,Arial,sans-serif;color:#111;text-align:center">' +
+    '<div style="max-width:560px;margin:0 auto;padding:28px 16px">' +
+    '<img src="https://www.minimaru.shop/assets/favicon.png" alt="Minimaru" width="52" height="52" style="display:inline-block">' +
+    '<h1 style="font-size:26px;margin:16px 0 20px">Welcome aboard.</h1>' +
+    '<img src="' + img + 'hero.jpg" alt="Red Hair Pirates jacket with a small embroidered skull on the chest" width="528" style="display:block;width:100%;height:auto;border-radius:10px">' +
+    '<p style="font-size:17px;margin:26px 0 12px">Here\'s your 15% off code for Drop v1.</p>' +
+    '<p style="font-size:28px;font-weight:bold;letter-spacing:3px;background:#f2d16b;border-radius:10px;padding:18px;margin:0 0 16px">' + SIGNUP_CODE + '</p>' +
+    '<p style="font-size:16px;margin:0 0 22px">' + DROP_LINE + '</p>' +
+    '<p style="margin:0 0 34px"><a href="https://www.minimaru.shop/drop" style="display:inline-block;background:#111;color:#fff;text-decoration:none;font-weight:bold;font-size:16px;padding:14px 28px;border-radius:999px">See the drop</a></p>' +
+    '<p style="font-size:14px;color:#555;margin:0 0 12px">Some of our embroidery so far</p>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' +
+    '<td width="50%" style="padding-right:6px"><img src="' + img + 'jolyne.jpg" alt="Jolyne embroidery on a cream hoodie" width="258" style="display:block;width:100%;height:auto;border-radius:10px"></td>' +
+    '<td width="50%" style="padding-left:6px"><img src="' + img + 'red-hair.jpg" alt="Red Hair Pirates skull embroidery, close up" width="258" style="display:block;width:100%;height:auto;border-radius:10px"></td>' +
+    '</tr></table>' +
+    '<p style="font-size:12px;color:#777;line-height:1.6;margin:30px 0 0">Minimaru Clothing<br>' + MAIL_ADDRESS + '<br>' + bye + '</p></div></div>';
+}
+
+// Run from the editor to email yourself the code. It also asks for the permission the email needs.
+function testCodeEmail() {
+  if (!mailReady()) throw new Error('Fill in SIGNUP_CODE, MAIL_ADDRESS and the RESEND_API_KEY script property first.');
+  sendCode(NOTIFY_EMAIL);
+}
+
+// Run from the editor to email the code to everyone who signed up and never got it. At most 80 per run
+// (Resend's free plan has a daily limit); run it again the next day for the rest.
+function sendMissingCodes() {
+  if (!mailReady()) throw new Error('Fill in SIGNUP_CODE, MAIL_ADDRESS and the RESEND_API_KEY script property first.');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var sheet = getSheet(SIGNUPS_TAB, SIGNUPS_HEADERS), sent = 0;
+    for (var row = 2; row <= sheet.getLastRow() && sent < 80; row++) {
+      var email = String(sheet.getRange(row, 1).getValue()).trim().replace(/^'/, '');
+      if (!EMAIL_RE.test(email) || sheet.getRange(row, 3).getValue()) continue;
+      sendCodeToRow(sheet, row, email);
+      sent++;
+      Utilities.sleep(250);
+    }
+    Logger.log('Sent ' + sent);
+  } finally { lock.releaseLock(); }
 }
 
 // Support page: "Start a swap or return".
