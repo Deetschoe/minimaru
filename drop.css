@@ -7,7 +7,10 @@
 .drop-countdown { justify-content: center; gap: 22px; margin: 0 0 26px; color: var(--muted); }
 .drop-countdown .cd-unit b { color: var(--ink); font-size: 34px; }
 
-.drop-teasers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 36px auto 0; max-width: 520px; }
+.drop-teasers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; margin: 40px auto 0; max-width: 960px; }
+.drop-teasers figure { margin: 0; }
+.drop-teasers figcaption { margin-top: 8px; font-size: 14px; font-weight: 600; }
+@media (max-width: 640px) { .drop-teasers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .drop-teasers img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--soft); }
 
 .drop-shop { padding-top: 36px; }

@@ -219,7 +219,7 @@
     var actions = $("drop-actions"), teasers = $("drop-teasers"), shop = $("drop-shop");
     var grid = $("drop-grid"), terms = $("drop-terms"), announce = $("drop-announce");
     var hasOpen = !isNaN(opens), hasClose = !isNaN(closes);
-    var shipText = D.shipsBy ? "Orders ship by " + D.shipsBy + "." : "Orders typically ship 2–3 weeks after the drop opens.";
+    var shipText = D.shipsBy ? "Orders ship by " + D.shipsBy + "." : "Orders ship 2–3 weeks after the drop closes.";
     var NOTE = " · Limited run, no restock planned";
 
     h1.textContent = title + ".";
@@ -233,7 +233,7 @@
       lede.textContent = late || !hasOpen
         ? "Opening soon. Pre-orders stay open for a short time, then close so production can begin."
         : "Pre-orders open " + day(opens) + " at " + time(opens) + "." +
-          (hasClose ? " They stay open for 2 weeks and close " + day(closes) + " so production can begin." : " They stay open for 2 weeks.");
+          (hasClose ? " They close " + day(closes) + " so production can begin." : "");
       if (hasOpen && !late) announce.textContent = title.replace(/ drop$/i, "") + " · " + day(opens) + ", " + time(opens) + NOTE;
       setCountdown(late ? NaN : opens);
       actions.hidden = false;

@@ -833,9 +833,10 @@ button.card-tap {
 .drop-cal p { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
 .drop-cal .btn { white-space: nowrap; }
 .drop-fine { margin: 0 0 18px; font-size: 13px; color: #a9a9a9; }
-/* Three blurred teasers in a row under the drop name. */
+/* The six drop pieces, three in a row. */
 .soon-pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 18px; }
 .soon-pics img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #222; }
+.soon-pics a:focus-visible { outline: 2px solid var(--pineabur); outline-offset: 2px; }
 .hero .countdown { margin-bottom: 4px; }
 .drop-pitch { margin: 22px 0 2px; font-size: 18px; color: #fff; }
 .drop-gone { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: #ffcf6b; }
@@ -924,6 +925,7 @@ button.card-tap {
   .dropzone-inner { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 48px; padding-bottom: 40px; }
   .dropzone .soon-peek { right: 20px; width: 64px; bottom: calc(100% - 11px); }
   .dropzone .drop-pitch { font-size: 18px; }
+  .dropzone .soon-pics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dropzone-strip span + span::before { content: none; }
   .dropzone-strip p { flex-direction: column; }
 }
